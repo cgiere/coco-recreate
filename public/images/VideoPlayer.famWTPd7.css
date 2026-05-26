@@ -1,0 +1,149 @@
+@keyframes fade-in {
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0
+    }
+}
+
+.video-player-wrapper {
+    height: 100%;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.video-player-wrapper.--no-controls {
+    pointer-events: none
+}
+
+.video-player-wrapper .video-holder {
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.video-player-wrapper .video-holder.--cover {
+    height: 0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%) translateY(-50%);
+    width: 0
+}
+
+.video-player-wrapper .video-holder.--show {
+    opacity: 1
+}
+
+.video-player-wrapper .video-poster {
+    background-color: #101820;
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transition: opacity 666ms cubic-bezier(.333, 1, .666, 1);
+    width: 100%
+}
+
+.video-player-wrapper .video-poster.--show {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.video-player-wrapper .video-poster .play-btn {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+@media (hover:hover) {
+    .video-player-wrapper .video-poster .play-btn:hover:before {
+        opacity: 1
+    }
+}
+
+.video-player-wrapper .video-poster .play-btn:before {
+    background-color: #10182066;
+    content: "";
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    top: 0;
+    transition: 333ms cubic-bezier(.333, 1, .666, 1);
+    width: 100%
+}
+
+.video-player-wrapper .video-poster .play-btn:after {
+    background-image: url('data:image/svg+xml;utf8,<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 27 32" xml:space="preserve" fill="%23f9f3e7"><path d="M26.166 16L0.166016 32L0.166018 -1.1365e-06L26.166 16Z"/></svg>');
+    background-position: 50% 50%;
+    background-position: 56% 50%;
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-size: 33.333% 33.333%;
+    border: 3px solid #7fe2d2;
+    border-radius: 50%;
+    box-sizing: border-box;
+    content: "";
+    display: flex;
+    flex-shrink: 0;
+    height: calc((100vw - var(--scrollbar-width))*.07143);
+    max-height: 76px;
+    max-width: 76px;
+    min-height: 32px;
+    min-width: 32px;
+    position: relative;
+    width: calc((100vw - var(--scrollbar-width))*.07143)
+}
+
+.video-player-wrapper .video-poster .play-btn span {
+    align-items: center;
+    display: inline-flex;
+    height: 34px;
+    position: relative
+}
+
+.video-player-wrapper .video-poster .play-btn span:after {
+    background-color: #fff;
+    bottom: 0;
+    content: "";
+    height: 2px;
+    left: 50%;
+    position: absolute;
+    transform: scaleX(1.4) translate(-50%);
+    transform-origin: 0 50%;
+    transition: transform 333ms cubic-bezier(.333, 1, .666, 1);
+    width: 100%
+}
+
+.video-player-wrapper iframe,
+.video-player-wrapper img {
+    height: 100%;
+    left: 0;
+    -o-object-fit: cover;
+    object-fit: cover;
+    -o-object-position: 50% 50%;
+    object-position: 50% 50%;
+    position: absolute;
+    top: 0;
+    width: 100%
+}

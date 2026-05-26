@@ -1,0 +1,118 @@
+@use "sass:math";
+
+@function strip-unit($value) {
+  @return math.div($value, $value * 0 + 1);
+}
+
+@mixin fluid-type($min-vw, $max-vw, $min-font-size, $max-font-size) {
+  $u1: unit($min-vw);
+  $u2: unit($max-vw);
+  $u3: unit($min-font-size);
+  $u4: unit($max-font-size);
+
+  @if $u1 == $u2 and $u1 == $u3 and $u1 == $u4 {
+    & {
+      font-size: $min-font-size;
+
+      @media screen and (min-width: $min-vw) {
+        font-size: calc(#{$min-font-size} + #{strip-unit($max-font-size - $min-font-size)} * ((100vw - #{$min-vw}) / #{strip-unit($max-vw - $min-vw)}) );
+      }
+
+      @media screen and (min-width: $max-vw) {
+        font-size: $max-font-size;
+      }
+    }
+  }
+}
+
+$min: 320px;
+$max: 1440px;
+
+// Body Normal
+body {
+  @include fluid-type($min, $max, 13px, 18px);
+  font-family: $avenir-medium;
+  line-height: 1.5em;
+}
+
+// Marks
+strong, b {
+  font-family: $avenir-bold;
+}
+
+em, i {
+  font-style: italic;
+}
+
+// Body Small
+.fs-small {
+  @include fluid-type($min, $max, 11px, 15px);
+}
+
+// Nav
+.fs-nav {
+  font-size: 15px;
+  font-family: $avenir-bold;
+}
+
+// T1
+.fs-t1 {
+  @include fluid-type($min, $max, 18px, 24px);
+  font-family: $avenir-bold;
+}
+
+// T2
+.fs-t2 {
+  @include fluid-type($min, $max, 15px, 20px);
+  font-family: $avenir-bold;
+}
+
+// T3
+.fs-t3 {
+  @include fluid-type($min, $max, 14px, 18px);
+  font-family: $avenir-bold;
+}
+
+.fs-big {
+  @include fluid-type($min, $max, 22px, 34px);
+  font-family: $avenir-medium;
+  line-height: 1.4em;
+}
+
+.fs-small {
+  @include fluid-type($min, $max, 11px, 18px);
+  font-family: $avenir-medium;
+  line-height: 1.4em;
+}
+
+// CTA
+.fs-cta {
+  @include fluid-type($min, $max, 12px, 15px);
+  font-family: $avenir-bold;
+  line-height: 1em;
+}
+
+// H1
+h1,
+.fs-h1 {
+  @include fluid-type($min, $max, 30px, 70px);
+  font-family: $newsreader;
+  line-height: 1em;
+}
+
+// H2
+h2,
+.fs-h2 {
+  @include fluid-type($min, $max, 26px, 40px);
+  font-family: $newsreader;
+  line-height: 1em;
+  font-weight: normal;
+}
+
+// H3
+h3,
+.fs-h3 {
+  @include fluid-type($min, $max, 24px, 34px);
+  font-family: $newsreader;
+  line-height: 1em;
+}

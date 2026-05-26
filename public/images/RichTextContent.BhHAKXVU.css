@@ -1,0 +1,76 @@
+@keyframes fade-in {
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0
+    }
+}
+
+.richtext {
+    margin-top: -1.5em
+}
+
+.richtext .--center {
+    text-align: center
+}
+
+.richtext .--right {
+    text-align: right
+}
+
+.richtext a {
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px
+}
+
+.richtext ol:empty,
+.richtext p:empty,
+.richtext ul:empty {
+    display: none
+}
+
+.richtext p {
+    padding-top: 1em
+}
+
+.richtext p+ol,
+.richtext p+ul {
+    padding: 0 0 1em
+}
+
+.richtext ol,
+.richtext ul {
+    list-style-position: outside;
+    list-style-type: disc;
+    margin-left: 2em;
+    padding: 1em 0;
+    text-align: left
+}
+
+.richtext ol li,
+.richtext ul li {
+    padding-top: .5em
+}
+
+.richtext ol li p,
+.richtext ul li p {
+    padding-top: 0
+}
+
+.richtext ol li .--center,
+.richtext ol li .--right,
+.richtext ul li .--center,
+.richtext ul li .--right {
+    text-align: left
+}
+
+.richtext ol {
+    list-style-type: decimal
+}

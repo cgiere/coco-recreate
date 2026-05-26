@@ -1,0 +1,105 @@
+// --------------------------------------------
+// Colors...
+// --------------------------------------------
+
+$white: #ffffff;
+$beige: #f9f3e7;
+$turquoise: #7fe2d2;
+$blue: #0ed8e4;
+$dark-blue: #0cbfce;
+$red: #dd1e34;
+$pink: #e679ae;
+$purple: #9163cc;
+$yellow: #ffd019;
+$navy: #0b284c;
+$black: #101820;
+
+// Tints
+$tint-blue: #ecfcff;
+$tint-red: #f0ced1;
+$tint-pink: #f5e1ec;
+$tint-purple: #e4dcf2;
+$tint-yellow: #f9f2ca;
+$tint-white: #fbf7f2;
+
+// --------------------------------------------
+// Fonts...
+// --------------------------------------------
+
+$newsreader: 'Newsreader_24pt-Regular', serif;
+$avenir-medium: 'AvenirNext-Medium', sans-serif;
+$avenir-bold: 'AvenirNext-Bold', sans-serif;
+
+// --------------------------------------------
+// Speeds...
+// --------------------------------------------
+
+$speed-333: 333ms;
+$speed-666: 666ms;
+
+// --------------------------------------------
+// Easy does it...
+// --------------------------------------------
+
+$ease-out:  cubic-bezier(0.333, 1.000, 0.666, 1.000);
+$evil-ease: cubic-bezier(0.666, 0.000, 0.333, 1.000);
+
+// --------------------------------------------
+// Spacing...
+// --------------------------------------------
+
+$space-base: 16px;
+$space-2xs:  $space-base * 0.25; // 4px
+$space-xs:   $space-base * 0.5;  // 8px
+$space-s:    $space-base * 0.75; // 12px
+$space-m:    $space-base * 1;    // 16px
+$space-l:    $space-base * 1.5;  // 24px
+$space-xl:   $space-base * 2;    // 32px
+$space-2xl:  $space-base * 3;    // 48px
+$space-3xl:  $space-base * 4;    // 64px
+$space-4xl:  $space-base * 5;    // 80px
+$space-5xl:  $space-base * 6;    // 96px
+
+// --------------------------------------------
+// Breakpoints...
+// --------------------------------------------
+
+$portrait:           '(orientation: portrait)';
+$landscape:          '(orientation: landscape)';
+$small-tablet:       '(min-width: 540px)';
+$tablet:             '(min-width: 768px)';
+$large-tablet:       '(min-width: 1024px)';
+$desktop:            '(min-width: 1280px)';
+$average-desktop:    '(min-width: 1440px)';
+$macbook:            '(min-width: 1680px)';
+$retina-macbook:     '(min-width: 1920px)';
+$largest-screens:    '(min-width: 2000px)';
+
+// --------------------------------------------
+// Functions...
+// --------------------------------------------
+
+@function span($n) {
+  @return calc($n / 14 * (100vw - var(--scrollbar-width)));
+}
+
+@function svgColorMaker($color) {
+  @return '%23' + str-slice('#{$color}', 2, -1);
+}
+
+
+// --------------------------------------------
+// Keyframes/Animations...
+// --------------------------------------------
+
+@keyframes fade-in {
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  100% {
+    opacity: 0;
+  }
+}

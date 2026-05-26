@@ -1,0 +1,167 @@
+:root {
+  --scrollbar-width: 0px;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  color: $black;
+  background-color: $white;
+  text-wrap: pretty;
+  overflow-y: scroll;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+::selection {
+  background: $yellow;
+  color: $black;
+}
+
+::-moz-selection {
+  background: $yellow;
+  color: $black;
+}
+
+// --------------------------------------------
+// Common stuff...
+// --------------------------------------------
+
+a {
+  outline: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pre {
+  white-space: pre-line;
+}
+
+// --------------------------------------------
+// Mobile shifter...
+// --------------------------------------------
+
+#mobile-shifter {
+  transition: transform $speed-333 $ease-out;
+  &.is-mobile-menu-open {
+    transform: translate3d(span(-1), 0, 0);
+  }
+}
+
+@include respond-to($tablet) {
+  #mobile-shifter {
+    &.is-mobile-menu-open {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+// --------------------------------------------
+// Color utility classes...
+// --------------------------------------------
+
+.bg-white { background-color: $white; }
+.bg-beige { background-color: $beige; }
+.bg-turquoise { background-color: $turquoise; }
+.bg-blue { background-color: $blue; }
+.bg-dark-blue { background-color: $dark-blue; }
+.bg-yellow { background-color: $yellow; }
+.bg-navy { background-color: $navy; }
+.bg-purple { background-color: $purple; }
+.bg-pink { background-color: $pink; }
+.bg-red { background-color: $red; }
+.bg-black { background-color: $black; }
+.bg-tint-red { background-color: $tint-red; }
+.bg-tint-purple { background-color: $tint-purple; }
+.bg-tint-blue { background-color: $tint-blue; }
+.bg-tint-pink { background-color: $tint-pink; }
+.bg-tint-yellow { background-color: $tint-yellow; }
+.bg-tint-white { background-color: $tint-white; }
+
+.fg-white { color: $white; }
+.fg-beige { color: $beige; }
+.fg-turquoise { color: $turquoise; }
+.fg-blue { color: $blue; }
+.fg-dark-blue { color: $dark-blue; }
+.fg-yellow { color: $yellow; }
+.fg-navy { color: $navy; }
+.fg-purple { color: $purple; }
+.fg-pink { color: $pink; }
+.fg-red { color: $red; }
+.fg-black { color: $black; }
+.fg-tint-red { color: $tint-red; }
+.fg-tint-purple { color: $tint-purple; }
+.fg-tint-blue { color: $tint-blue; }
+.fg-tint-pink { color: $tint-pink; }
+.fg-tint-yellow { color: $tint-yellow; }
+.fg-tint-white { color: $tint-white; }
+
+// --------------------------------------------
+// Gutters and Paddings...
+// --------------------------------------------
+
+.gutter {
+  margin: 0 span(1);
+}
+
+.gutter-lg {
+  margin: 0 span(1);
+
+  @include respond-to($tablet) {
+    margin: 0 span(2);
+  }
+}
+
+.pad-t {
+  padding-top: span(2);
+
+  @include respond-to($tablet) {
+    padding-top: span(1.5);
+  }
+
+  @include respond-to($large-tablet) {
+    padding-top: span(1);
+  }
+}
+
+.pad-b {
+  padding-bottom: span(2);
+
+  @include respond-to($tablet) {
+    padding-bottom: span(1.5);
+  }
+
+  @include respond-to($large-tablet) {
+    padding-bottom: span(1);
+  }
+}
+
+.pad-bm {
+  padding-bottom: span(3);
+
+  @include respond-to($tablet) {
+    padding-bottom: span(2.25);
+  }
+
+  @include respond-to($large-tablet) {
+    padding-bottom: span(2);
+  }
+}
+
+.pad-bl {
+  padding-bottom: span(4);
+
+  @include respond-to($tablet) {
+    padding-bottom: span(3);
+  }
+
+  @include respond-to($large-tablet) {
+    padding-bottom: span(2);
+  }
+}

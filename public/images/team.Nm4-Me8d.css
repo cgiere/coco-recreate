@@ -1,0 +1,282 @@
+section.team-hero {
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative
+}
+
+section.team-hero .media-wrapper {
+    height: 100%;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+section.team-hero .media-wrapper.media-opts .media-holder:first-child {
+    display: none
+}
+
+@media (min-width:540px) {
+    section.team-hero .media-wrapper.media-opts .media-holder:first-child {
+        display: flex
+    }
+
+    section.team-hero .media-wrapper.media-opts .media-holder:last-child {
+        display: none
+    }
+}
+
+section.team-hero .media-wrapper .media-holder {
+    height: 100%;
+    left: 0;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+section.team-hero .gutter-lg {
+    padding: calc((100vw - var(--scrollbar-width))*.42857) 0;
+    position: relative
+}
+
+@media (min-width:540px) {
+    section.team-hero .gutter-lg {
+        padding: calc((100vw - var(--scrollbar-width))*.28571) 0
+    }
+}
+
+@media (min-width:768px) {
+    section.team-hero .gutter-lg {
+        padding: calc((100vw - var(--scrollbar-width))*.21429) 0
+    }
+
+    section.team-hero .gutter-lg h3 {
+        width: calc((100vw - var(--scrollbar-width))*.57143)
+    }
+}
+
+@media (min-width:1024px) {
+    section.team-hero .gutter-lg {
+        padding: calc((100vw - var(--scrollbar-width))*.14286) 0
+    }
+}
+
+section.team-clients.pull-fx+section.team-clients-grid {
+    margin-top: calc((100vw - var(--scrollbar-width))*-.14286)
+}
+
+@media (min-width:768px) {
+    section.team-clients.pull-fx+section.team-clients-grid {
+        margin-top: calc((100vw - var(--scrollbar-width))*-.10714)
+    }
+}
+
+@media (min-width:1024px) {
+    section.team-clients.pull-fx+section.team-clients-grid {
+        margin-top: calc((100vw - var(--scrollbar-width))*-.07143)
+    }
+}
+
+section.team-clients.pull-fx {
+    padding-top: calc((100vw - var(--scrollbar-width))*.14286);
+    position: relative
+}
+
+section.team-clients .gutter-lg {
+    position: relative
+}
+
+section.team-clients .gutter-lg .content .label,
+section.team-clients .gutter-lg .content .primary .title,
+section.team-clients .gutter-lg .content .primary .title h2 {
+    margin-bottom: 16px
+}
+
+@media (min-width:768px) {
+    section.team-clients.pull-fx {
+        padding-top: calc((100vw - var(--scrollbar-width))*.10714)
+    }
+
+    section.team-clients .gutter-lg .content .label {
+        margin-bottom: 32px
+    }
+
+    section.team-clients .gutter-lg .content .primary {
+        display: flex;
+        justify-content: space-between
+    }
+
+    section.team-clients .gutter-lg .content .primary .title {
+        margin-bottom: 0;
+        width: calc((100vw - var(--scrollbar-width))*.21429)
+    }
+
+    section.team-clients .gutter-lg .content .primary .title h2 {
+        margin-bottom: 32px
+    }
+
+    section.team-clients .gutter-lg .content .primary .richtext {
+        width: calc((100vw - var(--scrollbar-width))*.42857)
+    }
+}
+
+@media (min-width:1024px) {
+    section.team-clients.pull-fx {
+        padding-top: calc((100vw - var(--scrollbar-width))*.07143)
+    }
+}
+
+section.team-clients-grid {
+    position: relative;
+    width: 100%
+}
+
+section.team-clients-grid .gutter {
+    padding-bottom: 16px;
+    position: relative
+}
+
+section.team-clients-grid .gutter .grid {
+    background-color: #f9f3e7;
+    box-shadow: 0 calc((100vw - var(--scrollbar-width))*.01786) calc((100vw - var(--scrollbar-width))*.05357) #0000001f;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -1px
+}
+
+section.team-clients-grid .gutter .grid .cell {
+    cursor: default;
+    width: 50%
+}
+
+section.team-clients-grid .gutter .grid .cell .inner {
+    aspect-ratio: 5/3;
+    background-color: #101820;
+    margin: 1px;
+    overflow: hidden;
+    position: relative
+}
+
+section.team-clients-grid .gutter .grid .cell .inner .box {
+    display: none
+}
+
+section.team-clients-grid .gutter .grid .cell .inner p {
+    align-items: center;
+    color: #fff;
+    display: flex;
+    height: 100%;
+    justify-content: center;
+    left: 0;
+    line-height: 1.25em;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    transition: color 333ms cubic-bezier(.333, 1, .666, 1);
+    width: 100%
+}
+
+@media (hover:hover) {
+    section.team-clients-grid .gutter .grid .cell .inner .box {
+        background-color: #fff;
+        display: flex;
+        height: 100%;
+        left: -100%;
+        position: absolute;
+        top: 0;
+        width: 100%
+    }
+
+    section.team-clients-grid .gutter .grid .cell:hover .inner p {
+        color: #101820
+    }
+}
+
+@media (min-width:768px) {
+    section.team-clients-grid .gutter .grid .cell {
+        width: 33.333%
+    }
+}
+
+@media (min-width:1024px) {
+    section.team-clients-grid .gutter .grid .cell {
+        width: 25%
+    }
+}
+
+section.team-comrades-image .image-holder {
+    aspect-ratio: 1/1;
+    background-color: #101820;
+    max-height: 500px;
+    position: relative;
+    width: 100%
+}
+
+@media (orientation:landscape) {
+    section.team-comrades-image .image-holder {
+        aspect-ratio: 16/9;
+        max-height: 680px
+    }
+}
+
+@keyframes fade-in {
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0
+    }
+}
+
+section.team-comrades.pull-fx {
+    padding-top: calc((100vw - var(--scrollbar-width))*.14286)
+}
+
+section.team-comrades .gutter-lg {
+    position: relative
+}
+
+section.team-comrades .gutter-lg .content .label,
+section.team-comrades .gutter-lg .content .primary .title,
+section.team-comrades .gutter-lg .content .primary .title h2 {
+    margin-bottom: 16px
+}
+
+@media (min-width:768px) {
+    section.team-comrades.pull-fx {
+        padding-top: calc((100vw - var(--scrollbar-width))*.10714)
+    }
+
+    section.team-comrades .gutter-lg .content .label {
+        margin-bottom: 32px
+    }
+
+    section.team-comrades .gutter-lg .content .primary {
+        display: flex;
+        justify-content: space-between
+    }
+
+    section.team-comrades .gutter-lg .content .primary .title {
+        margin-bottom: 0;
+        width: calc((100vw - var(--scrollbar-width))*.21429)
+    }
+
+    section.team-comrades .gutter-lg .content .primary .title h2 {
+        margin-bottom: 32px
+    }
+
+    section.team-comrades .gutter-lg .content .primary .richtext {
+        width: calc((100vw - var(--scrollbar-width))*.42857)
+    }
+}
+
+@media (min-width:1024px) {
+    section.team-comrades.pull-fx {
+        padding-top: calc((100vw - var(--scrollbar-width))*.07143)
+    }
+}

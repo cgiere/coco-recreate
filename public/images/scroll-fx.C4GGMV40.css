@@ -1,0 +1,76 @@
+@keyframes fade-in {
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fade-out {
+    to {
+        opacity: 0
+    }
+}
+
+.responsive-image-wrapper {
+    pointer-events: none;
+    position: relative;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none
+}
+
+.responsive-image-wrapper.--fill {
+    overflow: hidden
+}
+
+.responsive-image-wrapper.--fill,
+.responsive-image-wrapper.--fill picture.responsive-image-picture {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.responsive-image-wrapper.--fill picture.responsive-image-picture img {
+    height: 100%;
+    left: 0;
+    -o-object-fit: cover;
+    object-fit: cover;
+    -o-object-position: 50% 50%;
+    object-position: 50% 50%;
+    position: absolute;
+    top: 0;
+    width: 100%
+}
+
+.responsive-image-wrapper picture.responsive-image-picture {
+    pointer-events: none;
+    position: relative
+}
+
+.responsive-image-wrapper .responsive-image-palette {
+    backface-visibility: hidden;
+    height: 100%;
+    left: 0;
+    opacity: 1;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    will-change: opacity
+}
+
+.responsive-image-wrapper .responsive-image-fade {
+    opacity: 0
+}
+
+.responsive-image-wrapper.responsive-image-picture--is-errored .responsive-image-palette,
+.responsive-image-wrapper.responsive-image-picture--is-loaded .responsive-image-palette {
+    opacity: 0;
+    transition: opacity 666ms cubic-bezier(.333, 1, .666, 1) 666ms
+}
+
+.responsive-image-wrapper.responsive-image-picture--is-errored .responsive-image-fade,
+.responsive-image-wrapper.responsive-image-picture--is-loaded .responsive-image-fade {
+    opacity: 1;
+    transition: opacity 666ms cubic-bezier(.333, 1, .666, 1) 666ms
+}
