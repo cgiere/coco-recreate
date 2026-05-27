@@ -1,9 +1,10 @@
 <template>
     <div class="page">
-        <Hero />
+        <HomeHero />
         <AnimatedStats />
         <HomeIntro />
         <HomeCapabilities />
+        <HomeTestimonials />
     </div>
 </template>
 

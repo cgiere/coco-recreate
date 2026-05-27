@@ -14,8 +14,8 @@
             </p>
             <EllipseButton> Our Work </EllipseButton>
         </div>
+        <ScrollFxHero />
     </section>
-
 </template>
 
 <script setup>
@@ -35,8 +35,7 @@ const hero_copy = "We exist to create value through media. We are powered by com
 
 <style lang="scss">
 section.hero {
-    padding-top: span(2);
-
+    
     @include respond-to($tablet) {
         padding-top: span(1.5);
     }
@@ -58,6 +57,7 @@ section.hero {
             overflow: hidden;
 
             img {
+                display: block;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
