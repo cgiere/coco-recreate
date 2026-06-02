@@ -52,7 +52,6 @@ const pageData = useState('pageData', () => null);
 
 onMounted(async () => {
   pageData.value = await useSanityData({ query: '*[_type == "page"]' });
-  await nextTick();
   useScrollFxBar();
 });
 </script>

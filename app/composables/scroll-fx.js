@@ -10,9 +10,14 @@ export async function useScrollFxBar() {
   await nextTick();
   requestAnimationFrame(() => {
     verticalBarFX();
+    // onRefresh();
+
+    window.addEventListener('load', onRefresh, { once: true });
+    setTimeout(onRefresh, 250);
   });
 
   function verticalBarFX() {
+
     const bars = gsap.utils.toArray('.v-bar');
 
     bars.forEach((el) => {
