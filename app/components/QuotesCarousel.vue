@@ -1,18 +1,20 @@
 <template>
     <div class="quotes-carousel-wrapper" :class="{ '--full': full }">
+        <ClientOnly>
             <swiper-container ref="swiperRef" loop="true" grab-cursor="true" @swiperslidechange="onSlideChange">
-                <swiper-slide v-for="(quote, index) in quoteDict" class="swiper-slide" :key="index">
+                <swiper-slide v-for="(quote, index) in quotes" class="swiper-slide" :key="index">
                     <div class="inner">
                         <BlockQuote :quote="quote.quote" :name="quote.name" :title="quote.title" />
                     </div>
                 </swiper-slide>
             </swiper-container>
+        </ClientOnly>
         <div class="controls">
             <button class="prev" @click="slidePrev()">
                 <div class="icon" />
             </button>
             <span class="indices fs-small">
-                {{ String(state.current_index + 1).padStart(2, '0') }} | {{ String(quoteDict.length).padStart(2, '0') }}
+                {{ String(state.current_index + 1).padStart(2, '0') }} | {{ String(quotes.length).padStart(2, '0') }}
             </span>
             <button class="next" @click="slideNext()">
                 <div class="icon" />
@@ -23,7 +25,17 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
-import { quoteDict } from './quotes.js';
+
+const props = defineProps({
+  verticalBarColor: {
+    type: String,
+    required: true
+  },
+  quotes: {
+    type: Array,
+    required: true
+  }
+});
 
 const state = reactive({
     current_index: 0
@@ -73,7 +85,7 @@ function slideNext() {
     
     .controls {
         margin: $space-xl span(1) 0;
-        padding-left: span(.75);
+        padding-left: span(1);
         display: flex;
         align-items: center;
         flex-wrap: nowrap;
@@ -128,6 +140,7 @@ function slideNext() {
 
             .controls {
                 margin: $space-2xl span(2) 0;
+                padding-left: span(1);
             }
         }
 
@@ -145,6 +158,7 @@ function slideNext() {
 
         .controls {
             margin: $space-3xl span(1) 0;
+            padding-left: span(1);
         }
     }
 }

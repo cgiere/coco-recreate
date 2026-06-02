@@ -1,7 +1,8 @@
 <template>
     <div class="stats" ref="statsEl">
-        <span v-for="stat in animatedStats" :key="stat.label" class="stat">
-            <span class="stat-count fs-h1">{{ Math.round(stat.displayed).toLocaleString() }}{{ stat.suffix ?? '+' }}</span>
+        <span v-for="stat in stats" :key="stat.label" class="stat">
+            <span class="stat-count fs-h1">{{ Math.round(stat.displayed).toLocaleString() }}{{ stat.suffix ?? '+'
+                }}</span>
             {{ stat.label }}
         </span>
     </div>
@@ -16,18 +17,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const statsEl = ref(null);
 
-const animatedStats = reactive([
-    { label: "Projects",                target: 1000,   displayed: 0 },
-    { label: "Assets Delivered",        target: 20000,  displayed: 0 },
-    { label: "Happy Client",            target: 175,    displayed: 0 },
-    { label: "Television Episodes",     target: 125,    displayed: 0 },
-    { label: "Agency Collaborations",   target: 75,     displayed: 0 },
-    { label: "Creative Comrades",       target: 2500,   displayed: 0 },
-    { label: "Years In Operation",      target: 5,      displayed: 0 }, 
-    { label: "Unhappy Clients",         target: 2,      displayed: 0, suffix: ''},
-]);
-
-const maxTarget = Math.max(...animatedStats.map(s => s.target));
+const props = defineProps({
+  stats: {
+    type: Array,
+    required: true,
+  },
+});
 
 onMounted(() => {
     ScrollTrigger.create({
@@ -35,7 +30,7 @@ onMounted(() => {
         start: 'top 80%',
         once: true,
         onEnter: () => {
-            animatedStats.forEach((stat) => {
+            props.stats.forEach((stat) => {
                 gsap.to(stat, {
                     displayed: stat.target,
                     duration: 2,
@@ -49,24 +44,37 @@ onMounted(() => {
 </script>
 
 <style lang="scss">
-
 .stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    row-gap: 48px;
-    align-items: start;
-    background-color: $tint-blue;
+  display: flex;
+  margin-bottom: span(1);
+  padding: span(1);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background-color: $tint-blue;
+
+  .stat {
+    display: flex;
+    width: 50%;
+    flex-direction: column;
+    align-items: flex-start;
     margin-bottom: span(1);
-    padding: span(1);
 
-    .stat {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 8px;
+    &:nth-last-child(-n + 2) {
+      margin-bottom: 0;
     }
-
+  }
 }
 
+@include respond-to($tablet) {
+  .stats {
+    .stat {
+      width: 25%;
+      align-items: center;
+
+      &:nth-last-child(-n + 4) {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
 </style>

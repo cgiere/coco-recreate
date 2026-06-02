@@ -28,12 +28,14 @@ function handleEnter(event) {
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
-    const diameter = Math.sqrt(rect.width ** 2 + rect.height ** 2) * 2.5;
+    // const diameter = Math.sqrt(rect.width ** 2 + rect.height ** 2) * 2.5;
+    const width = rect.width * 3;
+    const height = rect.height * 4.3;
 
     gsap.fromTo(
         fill.value,
-        { x, y, width: diameter, height: diameter, xPercent: -50, yPercent: -50, scale: 0 }, 
-        { scale: 1, duration: 0.45, ease: 'power3.out' }
+        { x, y, width, height, xPercent: -50, yPercent: -50, scale: 0 }, 
+        { scale: 1, duration: 1.50, ease: 'power3.out' }
     );
 }
 
@@ -41,7 +43,7 @@ function handleLeave() {
     gsap.killTweensOf(fill.value);
     gsap.to(fill.value, {
         scale: 0,
-        duration: 0.35,
+        duration: 1,
         ease: 'power3.inOut'
     });
 }
@@ -55,7 +57,7 @@ function handleLeave() {
     padding: 0 $space-l;
     height: 60px;
     border-color: $turquoise;
-    border-width: 4px;
+    border-width: 3px;
     border-style: solid; 
     align-items: center;
     overflow: hidden;
